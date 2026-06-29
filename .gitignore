@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Model files (too large for git)
+# *.keras
+*.h5
+*.hdf5
+*.pb
+
+# Dataset
+dataset/
+!dataset/.gitkeep
+
+# Uploads
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Generated files
+accuracy_graph.png
+# classes.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

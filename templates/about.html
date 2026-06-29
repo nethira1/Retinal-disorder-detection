@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Retinal OCT Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" stroke="#007bff" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="12" stroke="#007bff" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="4" fill="#007bff"/>
+                </svg>
+                <h1>About This Project</h1>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <h2>Retinal OCT Disease Classification System</h2>
+            <p>This project uses deep learning to classify retinal OCT (Optical Coherence Tomography) images into 8 different categories, helping in the early detection and diagnosis of retinal diseases.</p>
+
+            <h3>Technology Stack</h3>
+            <ul>
+                <li><strong>Model:</strong> EfficientNetB0 (Transfer Learning)</li>
+                <li><strong>Framework:</strong> TensorFlow/Keras</li>
+                <li><strong>Backend:</strong> Flask (Python)</li>
+                <li><strong>Frontend:</strong> HTML5, CSS3</li>
+                <li><strong>Dataset:</strong> Retinal OCT C8 (24,000 images)</li>
+            </ul>
+
+            <h3>Dataset Classes</h3>
+            <div class="about-conditions">
+                <div class="about-condition"><strong>AMD</strong> - Age-related Macular Degeneration</div>
+                <div class="about-condition"><strong>CNV</strong> - Choroidal Neovascularization</div>
+                <div class="about-condition"><strong>CSR</strong> - Central Serous Retinopathy</div>
+                <div class="about-condition"><strong>DME</strong> - Diabetic Macular Edema</div>
+                <div class="about-condition"><strong>DR</strong> - Diabetic Retinopathy</div>
+                <div class="about-condition"><strong>DRUSEN</strong> - Yellow Retinal Deposits</div>
+                <div class="about-condition"><strong>MH</strong> - Macular Hole</div>
+                <div class="about-condition"><strong>NORMAL</strong> - Healthy Retina</div>
+            </div>
+
+            <a href="/" class="back-btn">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

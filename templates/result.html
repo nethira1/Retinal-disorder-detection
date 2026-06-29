@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | Retinal OCT Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" stroke="#007bff" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="12" stroke="#007bff" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="4" fill="#007bff"/>
+                    <path d="M24 2V10M24 38V46M2 24H10M38 24H46" stroke="#007bff" stroke-width="2"/>
+                </svg>
+                <h1>Prediction Result</h1>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <div class="result-image">
+                <img src="/{{ image }}" alt="Uploaded OCT Image">
+            </div>
+
+            <div class="result-details">
+                <div class="main-prediction">
+                    <div class="prediction-label">Detected Condition</div>
+                    <div class="disease-name {{ disease.lower() }}">{{ disease }}</div>
+                    <div class="confidence-bar-container">
+                        <div class="confidence-label">Confidence: {{ confidence }}%</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ confidence }}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="top-predictions">
+                    <h4>All Predictions</h4>
+                    {% for pred in top_predictions %}
+                    <div class="prediction-row">
+                        <span class="pred-name">{{ pred.disease }}</span>
+                        <div class="pred-bar-container">
+                            <div class="pred-bar" style="width: {{ pred.confidence }}%"></div>
+                        </div>
+                        <span class="pred-value">{{ pred.confidence }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <a href="/" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 10H5M5 10L9 6M5 10L9 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Analyze Another Image
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

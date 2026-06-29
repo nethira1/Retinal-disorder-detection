@@ -1,0 +1,9 @@
+tensorflow==2.16.1
+numpy==1.26.4
+pandas
+matplotlib
+opencv-python
+scikit-learn
+pillow
+flask
+werkzeug

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retinal OCT Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" stroke="#007bff" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="12" stroke="#007bff" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="4" fill="#007bff"/>
+                    <path d="M24 2V10M24 38V46M2 24H10M38 24H46" stroke="#007bff" stroke-width="2"/>
+                </svg>
+                <h1>Retinal OCT Disease Detection</h1>
+            </div>
+            <p class="subtitle">AI-Powered Classification of Retinal Disorders using Deep Learning</p>
+        </div>
+
+        {% if error %}
+        <div class="error-box">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="9" stroke="#dc3545" stroke-width="2"/>
+                <path d="M7 7L13 13M13 7L7 13" stroke="#dc3545" stroke-width="2"/>
+            </svg>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <div class="upload-card">
+            <div class="upload-area" id="dropZone">
+                <svg class="upload-icon" width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 8L32 40M32 8L20 20M32 8L44 20" stroke="#007bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 44V52C8 54.2091 9.79086 56 12 56H52C54.2091 56 56 54.2091 56 52V44" stroke="#007bff" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h3>Upload Retinal OCT Image</h3>
+                <p>Drag and drop your image here, or click to browse</p>
+                <p class="file-types">Supported: PNG, JPG, JPEG, GIF, BMP (Max 16MB)</p>
+
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <input type="file" name="image" id="fileInput" accept="image/*" required>
+                    <label for="fileInput" class="browse-btn">Choose File</label>
+                    <div class="file-name" id="fileName"></div>
+                    <button type="submit" class="predict-btn" id="predictBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="9" cy="9" r="7" stroke="white" stroke-width="2"/>
+                            <path d="M15 15L19 19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Predict Disease
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>Detectable Conditions</h3>
+            <div class="conditions-grid">
+                <div class="condition-card">
+                    <span class="condition-tag amd">AMD</span>
+                    <p>Age-related Macular Degeneration</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag cnv">CNV</span>
+                    <p>Choroidal Neovascularization</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag csr">CSR</span>
+                    <p>Central Serous Retinopathy</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag dme">DME</span>
+                    <p>Diabetic Macular Edema</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag dr">DR</span>
+                    <p>Diabetic Retinopathy</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag drusen">DRUSEN</span>
+                    <p>Yellow Retinal Deposits</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag mh">MH</span>
+                    <p>Macular Hole</p>
+                </div>
+                <div class="condition-card">
+                    <span class="condition-tag normal">NORMAL</span>
+                    <p>Healthy Retina</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MSc IT Project | EfficientNetB0 Deep Learning Model | 24,000 Image Dataset</p>
+        </div>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const predictBtn = document.getElementById('predictBtn');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                updateFileName(files[0].name);
+            }
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                updateFileName(fileInput.files[0].name);
+            }
+        });
+
+        function updateFileName(name) {
+            fileName.textContent = 'Selected: ' + name;
+            predictBtn.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
